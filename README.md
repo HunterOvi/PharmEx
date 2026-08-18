@@ -120,6 +120,19 @@ npm run web
 
 Then open **http://localhost:3000** in your browser.
 
+## Default Login
+
+The seed data in `Database/pharmex_users.sql` creates one account:
+
+| Username | Password | Role  |
+|----------|----------|-------|
+| `admin`  | `1234`   | admin |
+
+> ⚠️ This is a demo credential for local testing only. Passwords are stored in
+> plain text in this version, so if you deploy PharmEx anywhere public, change
+> this password immediately and add proper password hashing (e.g. `bcrypt`)
+> before going live.
+
 ## Building a Windows installer (optional)
 
 ```bash
