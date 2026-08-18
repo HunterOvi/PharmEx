@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PharmEx - Expiry Alerts</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family:
+                "Inter",
+                Arial,
+                sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eefbfd 0%,
+                    #f5f8fb 50%,
+                    #e8f3fb 100%
+                );
+
+            color: #263b4f;
+        }
+
+
+        /* BACKGROUND */
+
+        .background-circle {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+        .circle-one {
+
+            width: 700px;
+            height: 700px;
+
+            top: -320px;
+            right: -150px;
+
+            background:
+                rgba(
+                    74,
+                    198,
+                    210,
+                    0.10
+                );
+
+            animation:
+                floatOne
+                8s
+                ease-in-out
+                infinite;
+        }
+
+        .circle-two {
+
+            width: 520px;
+            height: 520px;
+
+            bottom: -300px;
+            left: -170px;
+
+            background:
+                rgba(
+                    58,
+                    154,
+                    224,
+                    0.08
+                );
+
+            animation:
+                floatTwo
+                10s
+                ease-in-out
+                infinite;
+        }
+
+        @keyframes floatOne {
+
+            0%,
+            100% {
+
+                transform:
+                    translate(0, 0);
+            }
+
+            50% {
+
+                transform:
+                    translate(-20px, 25px);
+            }
+        }
+
+        @keyframes floatTwo {
+
+            0%,
+            100% {
+
+                transform:
+                    translate(0, 0);
+            }
+
+            50% {
+
+                transform:
+                    translate(25px, -20px);
+            }
+        }
+
+
+        /* APP */
+
+        .app {
+
+            position: relative;
+
+            z-index: 1;
+
+            min-height: 100vh;
+
+            display: flex;
+        }
+
+
+        /* SIDEBAR */
+
+        .sidebar {
+
+            width: 280px;
+
+            min-height: 100vh;
+
+            padding: 38px 22px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.86
+                );
+
+            backdrop-filter:
+                blur(20px);
+
+            -webkit-backdrop-filter:
+                blur(20px);
+
+            border-right:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.85
+                );
+
+            box-shadow:
+                10px 0 45px
+                rgba(
+                    50,
+                    87,
+                    110,
+                    0.08
+                );
+        }
+
+
+        /* BRAND */
+
+        .sidebar-brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+
+            padding:
+                0 13px 34px;
+
+            border-bottom:
+                1px solid
+                #e6eef2;
+
+            margin-bottom: 32px;
+        }
+
+        .brand-icon {
+
+            width: 58px;
+            height: 58px;
+
+            border-radius: 17px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #159bb8,
+                    #287ddd
+                );
+
+            color: white;
+
+            font-size: 35px;
+
+            box-shadow:
+                0 12px 28px
+                rgba(
+                    35,
+                    142,
+                    201,
+                    0.25
+                );
+        }
+
+        .sidebar-brand h1 {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+
+            color: #263b4f;
+        }
+
+        .sidebar-brand h1 span {
+
+            color: #159bb8;
+        }
+
+        .sidebar-brand p {
+
+            margin-top: 5px;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: .5px;
+
+            color: #91a1ac;
+        }
+
+
+        /* NAV */
+
+        .nav-title {
+
+            padding: 0 15px;
+
+            margin-bottom: 13px;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.8px;
+
+            color: #9baab4;
+        }
+
+        .nav-item {
+
+            width: 100%;
+
+            height: 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+
+            padding: 0 18px;
+
+            margin-bottom: 8px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: transparent;
+
+            color: #718493;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            transition:
+                all .25s ease;
+        }
+
+        .nav-item:hover {
+
+            background:
+                rgba(
+                    21,
+                    155,
+                    184,
+                    .07
+                );
+
+            color: #159bb8;
+
+            transform:
+                translateX(4px);
+        }
+
+        .nav-item.active {
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #159bb8,
+                    #2d7cdd
+                );
+
+            color: white;
+
+            box-shadow:
+                0 12px 25px
+                rgba(
+                    35,
+                    132,
+                    203,
+                    .20
+                );
+        }
+
+        .nav-icon {
+
+            width: 28px;
+
+            text-align: center;
+
+            font-size: 20px;
+        }
+
+
+        /* USER */
+
+        .sidebar-bottom {
+
+            position: absolute;
+
+            bottom: 28px;
+
+            left: 22px;
+
+            right: 22px;
+        }
+
+        .user-card {
+
+            padding: 17px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(
+                    239,
+                    248,
+                    251,
+                    .85
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .user-avatar {
+
+            width: 43px;
+            height: 43px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                #d7f0f4;
+
+            color:
+                #159bb8;
+
+            font-size: 14px;
+
+            font-weight: 800;
+        }
+
+        .user-info {
+
+            flex: 1;
+
+            min-width: 0;
+        }
+
+        .user-info strong {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #40586a;
+        }
+
+        .user-info span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            font-size: 10px;
+
+            color: #95a5af;
+        }
+
+        .logout-button {
+
+            border: none;
+
+            background: transparent;
+
+            color: #a2afb7;
+
+            cursor: pointer;
+
+            font-size: 19px;
+        }
+
+
+        /* MAIN */
+
+        .main-content {
+
+            flex: 1;
+
+            min-width: 0;
+
+            padding:
+                40px 45px;
+
+            overflow-y: auto;
+        }
+
+
+        /* HEADER */
+
+        .topbar {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 28px;
+        }
+
+        .page-title h2 {
+
+            font-size: 36px;
+
+            font-weight: 800;
+
+            letter-spacing: -1.5px;
+
+            color: #294257;
+        }
+
+        .page-title p {
+
+            margin-top: 10px;
+
+            font-size: 14px;
+
+            color: #8c9da8;
+        }
+
+
+        /* FILTER */
+
+        .filter-panel {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            padding: 22px;
+
+            margin-bottom: 25px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .86
+                );
+
+            box-shadow:
+                0 15px 38px
+                rgba(
+                    50,
+                    87,
+                    110,
+                    .07
+                );
+        }
+
+        .search-box {
+
+            flex: 1;
+        }
+
+        .search-box input {
+
+            width: 100%;
+
+            height: 48px;
+
+            padding:
+                0 16px;
+
+            border:
+                1px solid
+                #dfe9ee;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background:
+                #fbfdfe;
+
+            color:
+                #40586a;
+
+            font-family: inherit;
+
+            font-size: 11px;
+        }
+
+        .search-box input:focus {
+
+            border-color:
+                #72c3d0;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    21,
+                    155,
+                    184,
+                    .08
+                );
+        }
+
+        .filter-select {
+
+            height: 48px;
+
+            min-width: 180px;
+
+            padding:
+                0 14px;
+
+            border:
+                1px solid
+                #dfe9ee;
+
+            border-radius: 10px;
+
+            background:
+                #fbfdfe;
+
+            color:
+                #627786;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            outline: none;
+        }
+
+
+        /* STATS */
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+
+            min-height: 135px;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .86
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .92
+                );
+
+            box-shadow:
+                0 16px 38px
+                rgba(
+                    50,
+                    87,
+                    110,
+                    .07
+                );
+
+            transition:
+                all .25s ease;
+        }
+
+        .stat-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 22px 45px
+                rgba(
+                    50,
+                    87,
+                    110,
+                    .11
+                );
+        }
+
+        .stat-top {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+        }
+
+        .stat-label {
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: .7px;
+
+            color:
+                #8a9aa5;
+        }
+
+        .stat-icon {
+
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            font-size: 18px;
+        }
+
+        .stat-icon.red {
+
+            background:
+                #fff0f0;
+
+            color:
+                #dc7272;
+        }
+
+        .stat-icon.orange {
+
+            background:
+                #fff5e8;
+
+            color:
+                #e19a47;
+        }
+
+        .stat-icon.green {
+
+            background:
+                #e8f7ef;
+
+            color:
+                #55a779;
+        }
+
+        .stat-number {
+
+            margin-top: 16px;
+
+            font-size: 29px;
+
+            font-weight: 800;
+
+            color:
+                #334d61;
+        }
+
+        .stat-description {
+
+            margin-top: 6px;
+
+            font-size: 9px;
+
+            color:
+                #9aa8b1;
+        }
+
+
+        /* PANEL */
+
+        .panel {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .86
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .92
+                );
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 16px 42px
+                rgba(
+                    50,
+                    87,
+                    110,
+                    .07
+                );
+
+            padding: 26px;
+        }
+
+        .panel-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .panel-header h3 {
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            color:
+                #40586a;
+        }
+
+        .panel-header span {
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            color:
+                #159bb8;
+        }
+
+
+        /* TABLE */
+
+        .table-wrapper {
+
+            overflow-x: auto;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse:
+                collapse;
+
+            min-width: 850px;
+        }
+
+        th {
+
+            padding:
+                15px 12px;
+
+            border-bottom:
+                1px solid
+                #e5edf1;
+
+            text-align:
+                left;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            color:
+                #96a4ad;
+
+            letter-spacing:
+                .6px;
+        }
+
+        td {
+
+            padding:
+                18px 12px;
+
+            border-bottom:
+                1px solid
+                #edf2f4;
+
+            font-size: 10px;
+
+            color:
+                #627786;
+        }
+
+        tbody tr {
+
+            transition:
+                background .2s ease;
+        }
+
+        tbody tr:hover {
+
+            background:
+                rgba(
+                    240,
+                    249,
+                    251,
+                    .65
+                );
+        }
+
+        .primary {
+
+            font-weight: 700;
+
+            color:
+                #40586a;
+        }
+
+        .date {
+
+            color:
+                #718493;
+        }
+
+
+        /* STATUS */
+
+        .status {
+
+            display: inline-flex;
+
+            padding:
+                7px 12px;
+
+            border-radius:
+                20px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+        .status.expired {
+
+            background:
+                #fff0f0;
+
+            color:
+                #d66e6e;
+        }
+
+        .status.warning {
+
+            background:
+                #fff5e8;
+
+            color:
+                #d18c3c;
+        }
+
+        .status.safe {
+
+            background:
+                #e7f7ee;
+
+            color:
+                #4b9b70;
+        }
+
+
+        /* DAYS */
+
+        .days {
+
+            font-weight:
+                800;
+        }
+
+        .days.expired {
+
+            color:
+                #d66e6e;
+        }
+
+        .days.warning {
+
+            color:
+                #d18c3c;
+        }
+
+        .days.safe {
+
+            color:
+                #4b9b70;
+        }
+
+
+        .empty {
+
+            text-align:
+                center;
+
+            padding:
+                60px 20px;
+
+            color:
+                #9aa8b1;
+
+            font-size:
+                12px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width:1400px) {
+
+            .sidebar {
+
+                width:
+                    280px;
+            }
+
+            .main-content {
+
+                padding:
+                    40px;
+            }
+        }
+
+        @media (max-width:1000px) {
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .filter-panel {
+
+                flex-wrap:
+                    wrap;
+            }
+
+            .search-box {
+
+                flex-basis:
+                    100%;
+            }
+        }
+
+        @media (max-width:950px) {
+
+            .sidebar {
+
+                width:
+                    88px;
+
+                padding:
+                    28px 12px;
+            }
+
+            .sidebar-brand {
+
+                justify-content:
+                    center;
+
+                padding-left:
+                    0;
+
+                padding-right:
+                    0;
+            }
+
+            .sidebar-brand > div:last-child {
+
+                display:
+                    none;
+            }
+
+            .nav-title {
+
+                display:
+                    none;
+            }
+
+            .nav-item {
+
+                justify-content:
+                    center;
+
+                padding:
+                    0;
+            }
+
+            .nav-item span:last-child {
+
+                display:
+                    none;
+            }
+
+            .sidebar-bottom {
+
+                left:
+                    10px;
+
+                right:
+                    10px;
+            }
+
+            .user-info,
+            .logout-button {
+
+                display:
+                    none;
+            }
+
+            .user-card {
+
+                justify-content:
+                    center;
+
+                padding:
+                    11px;
+            }
+        }
+
+        @media (max-width:650px) {
+
+            .main-content {
+
+                padding:
+                    28px 18px;
+            }
+
+            .page-title h2 {
+
+                font-size:
+                    31px;
+            }
+
+            .page-title p {
+
+                font-size:
+                    12px;
+            }
+
+            .stats-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .filter-panel {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    stretch;
+            }
+
+            .filter-select {
+
+                width:
+                    100%;
+            }
+
+            .panel {
+
+                padding:
+                    23px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div
+        class="background-circle circle-one"
+    ></div>
+
+    <div
+        class="background-circle circle-two"
+    ></div>
+
+
+    <div class="app">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    +
+                </div>
+
+                <div>
+
+                    <h1>
+                        Pharm<span>Ex</span>
+                    </h1>
+
+                    <p>
+                        PHARMACY MANAGEMENT
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="nav-title">
+                MAIN MENU
+            </div>
+
+
+            <button
+                class="nav-item"
+                id="dashboardButton"
+            >
+
+                <span class="nav-icon">
+                    ◫
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="medicinesButton"
+            >
+
+                <span class="nav-icon">
+                    +
+                </span>
+
+                <span>
+                    Medicines
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="salesButton"
+            >
+
+                <span class="nav-icon">
+                    $
+                </span>
+
+                <span>
+                    Sales & Billing
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="purchasesButton"
+            >
+
+                <span class="nav-icon">
+                    ↓
+                </span>
+
+                <span>
+                    Purchases
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="suppliersButton"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                <span>
+                    Suppliers
+                </span>
+
+            </button>
+
+
+            <div
+                class="nav-title"
+                style="margin-top:28px;"
+            >
+                MONITORING
+            </div>
+
+
+            <button
+                class="nav-item active"
+                id="expiryButton"
+            >
+
+                <span class="nav-icon">
+                    ◷
+                </span>
+
+                <span>
+                    Expiry Alerts
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                id="reportsButton"
+            >
+
+                <span class="nav-icon">
+                    ▤
+                </span>
+
+                <span>
+                    Reports
+                </span>
+
+            </button>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="user-card">
+
+                    <div
+                        class="user-avatar"
+                        id="userAvatar"
+                    >
+                        A
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong
+                            id="sidebarUsername"
+                        >
+                            Admin
+                        </strong>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="logout-button"
+                        id="logoutButton"
+                    >
+                        ↪
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="main-content">
+
+
+            <div class="topbar">
+
+                <div class="page-title">
+
+                    <h2>
+                        Expiry Alerts
+                    </h2>
+
+                    <p>
+                        Monitor medicine expiry dates and prevent expired stock.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTER -->
+
+            <div class="filter-panel">
+
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search medicine or batch number..."
+                    >
+
+                </div>
+
+
+                <select
+                    class="filter-select"
+                    id="statusFilter"
+                >
+
+                    <option value="all">
+                        All Medicines
+                    </option>
+
+                    <option value="expired">
+                        Expired
+                    </option>
+
+                    <option value="warning">
+                        Expiring Soon
+                    </option>
+
+                    <option value="safe">
+                        Safe
+                    </option>
+
+                </select>
+
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            EXPIRED
+                        </div>
+
+                        <div
+                            class="stat-icon red"
+                        >
+                            !
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-number"
+                        id="expiredCount"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-description">
+                        Medicines already expired
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            EXPIRING SOON
+                        </div>
+
+                        <div
+                            class="stat-icon orange"
+                        >
+                            ◷
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-number"
+                        id="warningCount"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-description">
+                        Expiring within 30 days
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-label">
+                            SAFE STOCK
+                        </div>
+
+                        <div
+                            class="stat-icon green"
+                        >
+                            ✓
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="stat-number"
+                        id="safeCount"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-description">
+                        More than 30 days remaining
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- TABLE -->
+
+            <section class="panel">
+
+
+                <div class="panel-header">
+
+                    <h3>
+                        Medicine Expiry List
+                    </h3>
+
+                    <span
+                        id="totalLabel"
+                    >
+                        0 MEDICINES
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    MEDICINE
+                                </th>
+
+                                <th>
+                                    BATCH
+                                </th>
+
+                                <th>
+                                    EXPIRY DATE
+                                </th>
+
+                                <th>
+                                    STOCK
+                                </th>
+
+                                <th>
+                                    DAYS REMAINING
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="expiryTable"
+                        ></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        const {
+            ipcRenderer
+        } = require("electron");
+
+
+        let medicines = [];
+
+
+        /* USER */
+
+        const username =
+            sessionStorage.getItem(
+                "pharmexUsername"
+            );
+
+
+        if (username) {
+
+            document.getElementById(
+                "sidebarUsername"
+            ).textContent =
+                username;
+
+            document.getElementById(
+                "userAvatar"
+            ).textContent =
+                username
+                    .charAt(0)
+                    .toUpperCase();
+        }
+
+
+        /* LOAD */
+
+        async function loadMedicines() {
+
+            try {
+
+                const result =
+                    await ipcRenderer.invoke(
+                        "get-medicines"
+                    );
+
+
+                if (
+                    result &&
+                    result.success
+                ) {
+
+                    medicines =
+                        result.medicines || [];
+
+                }
+                else {
+
+                    medicines = [];
+
+                }
+
+
+                updateExpiryData();
+
+            }
+            catch (error) {
+
+                console.error(
+                    error
+                );
+            }
+        }
+
+
+        /* DAYS */
+
+        function getDaysRemaining(
+            expiryDate
+        ) {
+
+            if (!expiryDate) {
+
+                return null;
+            }
+
+
+            const today =
+                new Date();
+
+
+            today.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            const expiry =
+                new Date(
+                    expiryDate
+                );
+
+
+            expiry.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            return Math.ceil(
+                (
+                    expiry -
+                    today
+                ) /
+                (
+                    1000 *
+                    60 *
+                    60 *
+                    24
+                )
+            );
+        }
+
+
+        /* STATUS */
+
+        function getStatus(
+            days
+        ) {
+
+            if (
+                days === null
+            ) {
+
+                return "safe";
+            }
+
+
+            if (
+                days < 0
+            ) {
+
+                return "expired";
+            }
+
+
+            if (
+                days <= 30
+            ) {
+
+                return "warning";
+            }
+
+
+            return "safe";
+        }
+
+
+        /* DATA */
+
+        function prepareMedicines() {
+
+            return medicines.map(
+                function (
+                    medicine
+                ) {
+
+                    const days =
+                        getDaysRemaining(
+                            medicine.expiryDate ||
+                            medicine.expiry
+                        );
+
+
+                    return {
+
+                        ...medicine,
+
+                        daysRemaining:
+                            days,
+
+                        status:
+                            getStatus(
+                                days
+                            )
+
+                    };
+
+                }
+            );
+        }
+
+
+        /* UPDATE */
+
+        function updateExpiryData() {
+
+            const data =
+                prepareMedicines();
+
+
+            const expired =
+                data.filter(
+                    item =>
+                        item.status ===
+                        "expired"
+                );
+
+
+            const warning =
+                data.filter(
+                    item =>
+                        item.status ===
+                        "warning"
+                );
+
+
+            const safe =
+                data.filter(
+                    item =>
+                        item.status ===
+                        "safe"
+                );
+
+
+            document.getElementById(
+                "expiredCount"
+            ).textContent =
+                expired.length;
+
+
+            document.getElementById(
+                "warningCount"
+            ).textContent =
+                warning.length;
+
+
+            document.getElementById(
+                "safeCount"
+            ).textContent =
+                safe.length;
+
+
+            displayTable(
+                data
+            );
+        }
+
+
+        /* TABLE */
+
+        function displayTable(
+            data
+        ) {
+
+            const table =
+                document.getElementById(
+                    "expiryTable"
+                );
+
+
+            const search =
+                document.getElementById(
+                    "searchInput"
+                )
+                .value
+                .toLowerCase()
+                .trim();
+
+
+            const filter =
+                document.getElementById(
+                    "statusFilter"
+                ).value;
+
+
+            const filtered =
+                data.filter(
+                    function (
+                        medicine
+                    ) {
+
+                        const name =
+                            String(
+                                medicine.name ||
+                                ""
+                            )
+                            .toLowerCase();
+
+
+                        const batch =
+                            String(
+                                medicine.batchNumber ||
+                                medicine.batch ||
+                                ""
+                            )
+                            .toLowerCase();
+
+
+                        const matchesSearch =
+                            !search ||
+                            name.includes(
+                                search
+                            ) ||
+                            batch.includes(
+                                search
+                            );
+
+
+                        const matchesFilter =
+                            filter ===
+                            "all" ||
+                            medicine.status ===
+                            filter;
+
+
+                        return (
+                            matchesSearch &&
+                            matchesFilter
+                        );
+
+                    }
+                );
+
+
+            table.innerHTML =
+                "";
+
+
+            document.getElementById(
+                "totalLabel"
+            ).textContent =
+                filtered.length +
+                (
+                    filtered.length === 1
+                        ? " MEDICINE"
+                        : " MEDICINES"
+                );
+
+
+            if (
+                filtered.length === 0
+            ) {
+
+                table.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="empty"
+                        >
+                            No medicines found.
+                        </td>
+
+                    </tr>
+
+                `;
+
+                return;
+            }
+
+
+            /* EXPIRED FIRST */
+
+            filtered.sort(
+                function (
+                    a,
+                    b
+                ) {
+
+                    const aDays =
+                        a.daysRemaining === null
+                            ? 999999
+                            : a.daysRemaining;
+
+
+                    const bDays =
+                        b.daysRemaining === null
+                            ? 999999
+                            : b.daysRemaining;
+
+
+                    return (
+                        aDays -
+                        bDays
+                    );
+                }
+            );
+
+
+            filtered.forEach(
+                function (
+                    medicine
+                ) {
+
+                    const row =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    let daysText =
+                        "—";
+
+
+                    if (
+                        medicine.daysRemaining !==
+                        null
+                    ) {
+
+                        if (
+                            medicine.daysRemaining < 0
+                        ) {
+
+                            daysText =
+                                Math.abs(
+                                    medicine.daysRemaining
+                                ) +
+                                " days ago";
+
+                        }
+                        else if (
+                            medicine.daysRemaining ===
+                            0
+                        ) {
+
+                            daysText =
+                                "Today";
+
+                        }
+                        else {
+
+                            daysText =
+                                medicine.daysRemaining +
+                                " days";
+
+                        }
+
+                    }
+
+
+                    let statusText =
+                        "Safe";
+
+
+                    if (
+                        medicine.status ===
+                        "expired"
+                    ) {
+
+                        statusText =
+                            "Expired";
+
+                    }
+                    else if (
+                        medicine.status ===
+                        "warning"
+                    ) {
+
+                        statusText =
+                            "Expiring Soon";
+
+                    }
+
+
+                    row.innerHTML = `
+
+                        <td>
+
+                            <span class="primary">
+
+                                ${escapeHtml(
+                                    medicine.name ||
+                                    "Unknown"
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${escapeHtml(
+                                medicine.batchNumber ||
+                                medicine.batch ||
+                                "—"
+                            )}
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="date">
+
+                                ${formatDate(
+                                    medicine.expiryDate ||
+                                    medicine.expiry
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            ${Number(
+                                medicine.quantity
+                            ) || 0}
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="days ${medicine.status}"
+                            >
+
+                                ${daysText}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="status ${medicine.status}"
+                            >
+
+                                ${statusText}
+
+                            </span>
+
+                        </td>
+
+                    `;
+
+
+                    table.appendChild(
+                        row
+                    );
+
+                }
+            );
+        }
+
+
+        /* SEARCH */
+
+        document.getElementById(
+            "searchInput"
+        ).addEventListener(
+            "input",
+            updateExpiryData
+        );
+
+
+        document.getElementById(
+            "statusFilter"
+        ).addEventListener(
+            "change",
+            updateExpiryData
+        );
+
+
+        /* NAVIGATION */
+
+        document.getElementById(
+            "dashboardButton"
+        ).onclick =
+            function () {
+
+                window.location.href =
+                    "index.html";
+            };
+
+
+        document.getElementById(
+            "medicinesButton"
+        ).onclick =
+            function () {
+
+                window.location.href =
+                    "medicines.html";
+            };
+
+
+        document.getElementById(
+            "salesButton"
+        ).onclick =
+            function () {
+
+                window.location.href =
+                    "sales.html";
+            };
+
+
+        document.getElementById(
+            "purchasesButton"
+        ).onclick =
+            function () {
+
+                window.location.href =
+                    "purchases.html";
+            };
+
+
+        document.getElementById(
+            "suppliersButton"
+        ).onclick =
+            function () {
+
+                window.location.href =
+                    "suppliers.html";
+            };
+
+
+        document.getElementById(
+            "reportsButton"
+        ).onclick =
+            function () {
+
+                window.location.href =
+                    "reports.html";
+            };
+
+
+        /* LOGOUT */
+
+        document.getElementById(
+            "logoutButton"
+        ).onclick =
+            function () {
+
+                sessionStorage.clear();
+
+                window.location.href =
+                    "login.html";
+            };
+
+
+        /* HELPERS */
+
+        function formatDate(
+            value
+        ) {
+
+            if (!value) {
+
+                return "—";
+            }
+
+
+            const date =
+                new Date(value);
+
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+
+                return "—";
+            }
+
+
+            return date.toLocaleDateString(
+                "en-GB",
+                {
+                    day: "2-digit",
+
+                    month: "short",
+
+                    year: "numeric"
+                }
+            );
+        }
+
+
+        function escapeHtml(
+            value
+        ) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+            div.textContent =
+                value || "";
+
+            return div.innerHTML;
+        }
+
+
+        /* START */
+
+        loadMedicines();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "pharmex",
+  "version": "1.0.0",
+  "description": "PharmEx Smart Pharmacy Inventory & Expiry Management System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "node web/server.js",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^43.3.0",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1",
+    "mysql2": "^3.23.3"
+  }
+}
