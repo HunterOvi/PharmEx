@@ -491,6 +491,20 @@ ipcMain.handle(
                 error
             );
 
+            // Medicine is being used in purchases or sales
+            if (error.errno === 1451) {
+
+                return {
+
+                    success: false,
+
+                    message:
+                        "Cannot delete this medicine because it has purchase or sales history."
+
+                };
+
+            }
+
             return {
 
                 success: false,

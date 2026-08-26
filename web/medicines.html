@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PharmEx - Medicines</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <span>PharmEx</span>
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a
+                href="medicines.html"
+                class="active"
+            >
+                Medicines
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="medicine-page">
+
+
+        <section class="page-heading">
+
+            <p class="small-title">
+                PHARMEX MEDICINES
+            </p>
+
+            <h1>
+                Available Medicines
+            </h1>
+
+            <p>
+                Browse medicines and check their
+                current availability.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             SEARCH
+        ========================== -->
+
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search medicine by name..."
+                >
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             MEDICINE COUNT
+        ========================== -->
+
+        <div class="medicine-info">
+
+            <h2>
+                Medicines
+            </h2>
+
+            <span id="medicineCount">
+                0 medicines
+            </span>
+
+        </div>
+
+
+
+        <!-- =========================
+             MEDICINE GRID
+        ========================== -->
+
+        <section
+            class="medicine-grid"
+            id="medicineGrid"
+        >
+
+            <!-- Medicine cards will appear here -->
+
+            <div class="empty-message">
+
+                <div class="empty-icon">
+                    💊
+                </div>
+
+                <h3>
+                    No medicines loaded
+                </h3>
+
+                <p>
+                    Medicine information will appear
+                    here once connected to the database.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-logo">
+            ✚ PharmEx
+        </div>
+
+        <p>
+            Smart Pharmacy Inventory & Expiry
+            Management System
+        </p>
+
+        <p class="copyright">
+            © 2026 PharmEx. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
